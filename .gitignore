@@ -9,7 +9,6 @@ build/
 demo_render/
 CLAUDE.md
 .claude/
-.agents/
 skyseg.onnx
 .claude-remote
 weights/
