@@ -13,7 +13,11 @@ import torch
 import torch.nn as nn
 from abc import ABC, abstractmethod
 from typing import Optional, Dict, Any, List, Union
-from huggingface_hub import PyTorchModelHubMixin
+try:
+    from huggingface_hub import PyTorchModelHubMixin
+except (ImportError, ModuleNotFoundError):
+    class PyTorchModelHubMixin:
+        pass
 
 from lingbot_map.heads.dpt_head import DPTHead
 from lingbot_map.utils.pose_enc import pose_encoding_to_extri_intri

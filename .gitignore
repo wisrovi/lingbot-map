@@ -17,3 +17,16 @@ weights/
 **/.DS_Store
 docs/
 
+
+# Large binary files & 3D models (>100MB / non-code assets)
+*.pt
+*.onnx
+*.glb
+*.ply
+*.mp4
+*.MP4
+checkpoints_reconstruction/
+car_single_loop_frames/
+example/car/
+example/output/
+videos/

@@ -652,8 +652,8 @@ class SDPAAttention(Attention):
                     kv_cache, global_idx, camera_token_idx, scale_token_idx, num_register_tokens
                 )
 
-                k_cached = kv_cache[f"k_{global_idx}"].clone()
-                v_cached = kv_cache[f"v_{global_idx}"].clone()
+                k_cached = kv_cache[f"k_{global_idx}"]
+                v_cached = kv_cache[f"v_{global_idx}"]
             else:
                 # NON-KEYFRAME: attend to [cached + current] without storing in cache
                 if kv_cache[f"k_{global_idx}"] is not None:
@@ -688,6 +688,9 @@ class SDPAAttention(Attention):
         """Apply sliding window eviction to KV cache."""
         sliding_window_frames = self.kv_cache_sliding_window
         scale_frames = self.kv_cache_scale_frames
+
+        if sliding_window_frames is None:
+            return
 
         if kv_cache[f"k_{global_idx}"].shape[3] > 1:
             num_cached_frames = kv_cache[f"k_{global_idx}"].shape[2]

@@ -18,7 +18,11 @@ from torch import nn, Tensor
 
 from .attention import Attention, CausalAttention, FlashInferAttention, SDPAAttention
 from functools import lru_cache, partial
-from torch.nn.attention.flex_attention import BlockMask, create_mask
+try:
+    from torch.nn.attention.flex_attention import BlockMask, create_mask
+except (ImportError, ModuleNotFoundError):
+    BlockMask = None
+    create_mask = None
 from .drop_path import DropPath
 from .layer_scale import LayerScale
 from .mlp import Mlp
