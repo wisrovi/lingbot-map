@@ -50,6 +50,7 @@ LingBot-Map has focused on:
 - [📰 News](#-news)
 - [📋 TODO](#-todo)
 - [⚙️ Installation](#️-installation)
+- [🐳 Docker Deployment (`wisrovi/lingbot:v1.0`)](#-docker-deployment-wisrovilingbotv10)
 - [📦 Model Download](#-model-download)
 - [🚀 Quick Start](#-quick-start)
 - [🎬 Interactive Demo (`demo.py`)](#-interactive-demo-demopy)
@@ -139,6 +140,30 @@ pip install --index-url https://pypi.org/simple flashinfer-python
 ```bash
 pip install -e ".[vis]"
 ```
+
+---
+
+## 🐳 Docker Deployment (`wisrovi/lingbot:v1.0`)
+
+We provide a production-ready, self-contained Docker image `wisrovi/lingbot:v1.0` pre-configured with PyTorch, CUDA 12.8, weights, and automated 3D export pipelines (GLB & PLY).
+
+### Run with Docker (GPU Server)
+
+```bash
+docker run --gpus all --rm \
+    -v $(pwd)/input:/input \
+    -v $(pwd)/output:/output \
+    wisrovi/lingbot:v1.0 \
+    --input /input/video.mp4 \
+    --output /output \
+    --fps 6.0 \
+    --window_size 16 \
+    --overlap_keyframes 4
+```
+
+> For details on building, pushing, and customizing the container, refer to the [Docker Guide](DOCKER_GUIDE.md).
+
+---
 
 ## 📦 Model Download
 
